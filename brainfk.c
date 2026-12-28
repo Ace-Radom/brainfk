@@ -173,6 +173,7 @@ int run(char *start, char *end){
     char *new_start = NULL;
     char *new_end = NULL;
     int ret = OK;
+    int ch;
 
     while (pc != end)
     {
@@ -196,7 +197,8 @@ int run(char *start, char *end){
                 putchar(*ptr);
                 break;
             case ',':
-                *ptr = getchar();
+                ch = getchar();
+                *ptr = (ch == EOF) ? 0 : (unsigned char)ch;
                 break;
             case '[':
                 new_start = pc + 1;
